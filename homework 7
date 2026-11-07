@@ -1,0 +1,49 @@
+public class Main {
+    public static void main(String[] args) {
+        //create a random enemy and call its functions
+        enemy enemy1 = new enemy(100, 10);
+        enemy1.attack();
+        //make fire and an ice wizard and call all functions
+        wizard wizard1 = new wizard(80, 25, "fire");
+        wizard wizard2 = new wizard(80, 20, "ice");
+        wizard1.attack();
+        wizard1.damagetype();
+        wizard2.attack();
+        wizard2.damagetype();
+        //make goblin and call its functions
+        goblin goblin1 = new goblin(50, 5);
+        goblin1.attack();
+    }
+}
+class enemy {
+    int health;
+    int damage;
+    public enemy(int h, int d){
+        health = h;
+        damage = d;}
+    void attack(){
+        System.out.println("the enemy attacks");
+    }}
+class wizard extends enemy{
+    String type;
+    public wizard(int h, int d, String t) {
+        super(h, d);
+        type = t;}
+    //different attack depending on what type of wizard this is
+    void damagetype(){
+        if (this.type == "fire"){
+            System.out.println("this wizard shoots a fireball");
+        } else if (this.type == "ice"){
+            System.out.println("this wizard shoots an iceball");
+        }
+    }
+}class goblin extends enemy{
+    //goblin doesnt have new variables so just passes health and damage up to enemy
+    public goblin(int h, int d){
+        super(h, d);}
+    //same name as enemy's attack so it replaces it for goblins
+    @Override
+    void attack(){
+        System.out.println("the goblin gobbles");}}
+//overall wasnt too bad of an assignment, I was a little confused with Override since we didn't do it in class but i searched it up and i think i
+//got it, basically rehashing what we did in class and on the slides 
