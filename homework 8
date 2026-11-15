@@ -1,0 +1,50 @@
+import java.util.Stack;
+import java.util.LinkedList;
+public class Main {
+    public static void main(String[] args) {
+        Stack<Integer> stax = new Stack<>();
+        stax.push(70);
+        stax.push(34);
+        stax.push(807);
+        stax.push(61);
+        stax.push(28);
+        stax.push(563);
+        stax.push(492);
+        stax.push(386);
+        LinkedList<Integer> linky = new LinkedList<>();
+        linky.add(10);
+        linky.add(20);
+        linky.add(30);
+        linky.add(40);
+        linky.add(50);
+        //had to get the size first because popping empties the stack
+        int size = stax.size();
+        System.out.println("the stack has " + size + " numbers");
+        //start max and min at the top one then pop everything off and check each one
+        int max = stax.peek();
+        int min = stax.peek();
+        while (stax.empty() == false){
+            int top = stax.pop();
+            if (top > max){
+                max = top;}
+            if (top < min){
+                min = top;}}
+        System.out.println("max is " + max);
+        System.out.println("min is " + min);
+        //take one off the front and one off the back until only the middle is left
+        while (linky.size() > 1){
+            linky.removeFirst();
+            linky.removeLast();}
+        System.out.println("the middle is " + linky.getFirst());
+        //real life example a browser back button is like a stack
+        //newest page is on top and going back takes it off
+        Stack<String> history = new Stack<>();
+        history.push("google.com");
+        history.push("marist.edu");
+        history.push("brightspace.marist.edu");
+        System.out.println("current page is " + history.peek());
+        history.pop();
+        System.out.println("after going back " + history.peek());
+        System.out.println("pages left " + history.size());
+    }}//for some stuff learned, i remmeber we went of last in first out in class
+//popping empties the stack too
