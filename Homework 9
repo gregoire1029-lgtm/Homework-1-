@@ -1,0 +1,22 @@
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args){
+        int totalnames = 0;   //counts every name as it gets read
+        File inputfile = new File("text.txt");
+        try {Scanner input = new Scanner(inputfile);
+            while(input.hasNext()){
+                String name = input.next();
+                double gpa = input.nextDouble();
+                totalnames = totalnames + 1;
+                if (gpa > 3.5){
+                    System.out.println(name + " has over a 3.5");}}
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);}
+        System.out.println("total names: " + totalnames);
+    }}
+//not too bad, i had to go through the slides though cause I forgot some of it
+//i had to search up the input.next cause i didnt know how do
+//besides that pretty good 
